@@ -1,0 +1,96 @@
+===============================================================================
+LIVE USB QUICK REFERENCE (ASCII only - Linux console cannot show Chinese)
+===============================================================================
+
+WHY NO CHINESE HERE
+  The Arch Live ISO boots to a plain Linux console. Its font has a very
+  limited glyph set and cannot render CJK. So every Live-side message,
+  prompt and this card are intentionally in plain English/ASCII.
+  Chinese docs (README.md, HANDOFF.md) are for reading AFTER you boot
+  back into Manjaro or the installed Arch, in a graphical terminal.
+
+-------------------------------------------------------------------------------
+STEP 1 - Boot
+-------------------------------------------------------------------------------
+  Ventoy menu -> select archlinux-2026.11.01-x86_64.iso
+  Make sure it boots in UEFI mode (archiso shows a UEFI console).
+
+-------------------------------------------------------------------------------
+STEP 2 - Run the installer script
+-------------------------------------------------------------------------------
+  IMPORTANT: device names may change inside the Live ISO (the Ventoy stick
+  can take nvme0n1). Never use /dev/nvme0n1p2 here.
+
+  EASIEST - set a short label once, from Manjaro, before rebooting.
+  Use "/" (the mounted root), NOT a device name - names shift between boots:
+    sudo btrfs filesystem label / ARCHROOT
+  Then in the Live ISO just type:
+    mkdir -p /mnt/btrfs
+    mount -o subvolid=5 LABEL=ARCHROOT /mnt/btrfs
+    bash /mnt/btrfs/@home/user/Documents/arch-migration/scripts/live-install.sh
+
+  WITHOUT A LABEL - use the UUID instead of a long device path:
+    DEV=$(blkid -U <BTRFS-UUID>)
+    mkdir -p /mnt/btrfs
+    mount -o subvolid=5 "$DEV" /mnt/btrfs
+    bash /mnt/btrfs/@home/user/Documents/arch-migration/scripts/live-install.sh
+
+  The script itself resolves every partition by UUID, so device-name
+  changes will not break it.
+
+  The script is safe to re-run after a failure. If @arch was left half-built
+  by an interrupted pacstrap, the script deletes and recreates it. If a
+  COMPLETE Arch install is detected, it stops and refuses to overwrite it.
+  @arch-home (the snapshot of your home) is always reused, never deleted.
+
+  Fast mirrors (USTC / TUNA / BFSU / Aliyun / SJTU) and ParallelDownloads=10
+  are written into the Live pacman config before pacstrap. No package
+  selection prompts should appear now.
+
+  Prompts you will see (all English):
+    "Network ready? Type YES to continue:"
+    "New system root password:"
+    "Password for user user:"
+    "Create @arch and @arch-home and start install? Type YES:"
+
+-------------------------------------------------------------------------------
+STEP 3 - If it fails
+-------------------------------------------------------------------------------
+  The script prints:  !!! ERROR at line N, exit code X !!!
+  All output is saved automatically to:
+    /mnt/btrfs/@home/user/Documents/arch-migration/live-install.log
+
+  Just REBOOT and pick "manjaro" in the firmware boot menu.
+  Manjaro is untouched. Then in this chat run:
+
+    tail -60 ~/Documents/arch-migration/live-install.log
+
+  Paste the output. If Arch installed but will not boot, pick "manjaro"
+  the same way, or use the GRUB entry "Windows Boot Manager".
+
+-------------------------------------------------------------------------------
+STEP 4 - If it succeeds
+-------------------------------------------------------------------------------
+  Reboot, select the new "Arch" entry. Verify:
+
+    nvidia-smi
+    echo $XDG_SESSION_TYPE          # should print: wayland
+    nmcli dev status
+    pactl info | head
+    # GRUB menu -> Windows Boot Manager should boot Windows
+
+  Extra reports written by the script:
+    ~/Documents/arch-migration/live-install-summary.txt
+    ~/Documents/arch-migration/live-install-arch-home.log
+
+-------------------------------------------------------------------------------
+KEY IDS (verified by the script before doing anything)
+-------------------------------------------------------------------------------
+  ESP   /dev/nvme0n1p1  UUID <ESP-UUID>
+  btrfs /dev/nvme0n1p2  UUID <BTRFS-UUID>
+  swap  /dev/nvme0n1p3  UUID <SWAP-UUID>
+  data  /dev/nvme1n1p1  UUID <DATA-UUID>
+
+  Nothing on nvme1n1p3/p4 (Windows) is modified.
+  Old Manjaro subvolume @ and all Timeshift snapshots are kept.
+===============================================================================

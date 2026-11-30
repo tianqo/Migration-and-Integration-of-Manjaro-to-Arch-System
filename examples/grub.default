@@ -1,0 +1,15 @@
+GRUB_DEFAULT=saved
+GRUB_SAVEDEFAULT=false
+GRUB_TIMEOUT=3
+GRUB_DISTRIBUTOR="Arch"
+# resume= 对应 /dev/nvme0n1p3 swap，保留休眠功能
+GRUB_CMDLINE_LINUX_DEFAULT="quiet resume=UUID=<SWAP-UUID> nvidia_drm.modeset=1"
+GRUB_CMDLINE_LINUX=""
+GRUB_PRELOAD_MODULES="part_gpt part_msdos"
+GRUB_TIMEOUT_STYLE=menu
+GRUB_TERMINAL_INPUT=console
+GRUB_GFXMODE=auto
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_DISABLE_RECOVERY=false
+# 让 os-prober 自动生成 Windows Boot Manager 条目
+GRUB_DISABLE_OS_PROBER=false

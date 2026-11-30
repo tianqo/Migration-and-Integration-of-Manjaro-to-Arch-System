@@ -1,0 +1,16 @@
+snapshots/
+configs/
+reports/
+*.log
+*.tar
+*.tar.gz
+*.tar.zst
+*.zst
+*.sha256
+!MANIFEST.sha256
+manjaro-proxy-candidates/
+sddm-config-backups/
+notebook/ENVIRONMENT-*.txt
+notebook/FILE-TREE.txt
+notebook/MANIFEST.sha256
+__pycache__/

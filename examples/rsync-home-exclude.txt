@@ -1,0 +1,55 @@
+# Excludes for syncing Manjaro @home -> Arch @arch-home.
+# Caches and regenerable data only; user documents and app data are kept.
+
+# Desktop/OS caches
+.cache/
+.local/share/Trash/
+.local/share/baloo/
+.local/share/kio_http/
+.local/share/RecentDocuments/
+
+# OpenCode session data: copied separately by copy-opencode-to-arch.sh
+.local/share/opencode/
+.config/opencode/
+
+# Browser caches (bookmarks/history/passwords are kept)
+.cache/mozilla/
+.mozilla/firefox/*/cache2/
+.config/google-chrome/*/Cache/
+.config/google-chrome/*/Code Cache/
+.config/google-chrome/*/GPUCache/
+.config/google-chrome/*/Service Worker/CacheStorage/
+.config/chromium/*/Cache/
+.config/chromium/*/Code Cache/
+.config/chromium/*/GPUCache/
+.config/chromium/*/Service Worker/CacheStorage/
+.config/BraveSoftware/*/Cache/
+.config/BraveSoftware/*/Code Cache/
+.config/BraveSoftware/*/GPUCache/
+.config/BraveSoftware/*/Service Worker/CacheStorage/
+.config/microsoft-edge/*/Cache/
+.config/microsoft-edge/*/Code Cache/
+.config/microsoft-edge/*/GPUCache/
+.config/microsoft-edge/*/Service Worker/CacheStorage/
+.config/opera/*/Cache/
+.config/vivaldi/*/Cache/
+
+# Developer caches (re-downloadable; source projects are kept)
+.npm/_cacache/
+.yarn/cache/
+.gradle/caches/
+.m2/repository/
+.rustup/downloads/
+.cargo/registry/cache/
+.go/pkg/mod/cache/
+
+# Steam regenerable data (games/compatdata/config are kept)
+.local/share/Steam/steamapps/shadercache/
+.local/share/Steam/steamapps/temp/
+.local/share/Steam/steamapps/downloading/
+.local/share/Steam/logs/
+.local/share/Steam/dumps/
+.local/share/Steam/config/htmlcache/
+
+# Flatpak app binaries (reinstall apps later; ~/.var/app data is kept)
+.local/share/flatpak/
