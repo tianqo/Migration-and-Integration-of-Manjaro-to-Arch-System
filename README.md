@@ -8,6 +8,8 @@
 >
 > 这不是一键安装脚本，也不是通用教程。请先读懂，再改成你自己的
 > UUID、分区和用户名。
+>
+> 作者：opencode-BigPickle deepseek-V4.1-flash-1017 tianqo 
 
 ## 这是什么
 
