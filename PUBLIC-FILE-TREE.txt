@@ -10,6 +10,7 @@
        227  ./.gitignore
       1063  ./LICENSE
        491  ./LICENSE-DOCS
+      6476  ./MANIFEST.sha256
       4431  ./notebook/00-INDEX.md
       3521  ./notebook/01-TIMELINE.md
       6046  ./notebook/02-ARCHITECTURE.md
@@ -37,7 +38,7 @@
       3699  ./pkglists/native.txt
          0  ./PUBLIC-FILE-TREE.txt
       1082  ./PUBLISHING.md
-      2694  ./README.md
+      2952  ./README.md
        901  ./SANITIZATION-REPORT.md
       1232  ./scripts/backup-arch-migration-folder.sh
       2928  ./scripts/backup-manjaro-from-arch.sh
